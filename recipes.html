@@ -745,7 +745,8 @@ document.querySelectorAll("[data-link-key]").forEach(function(linkEl){
     return '<div class="media-placeholder" role="img" aria-label="Photo placeholder for ' + esc(recipe.title) + '">' +
            '<b>Recipe photo</b>' +
            '<span>Slot for a photo or video</span>' +
-           '<span>img/' + esc(recipe.slug) + '.jpg</span></div>';
+           '<span>' + esc(recipe.image || ('img/' + recipe.slug + '.jpg')) + '</span></div>';
+
   }
 
   RECIPES.forEach(function(recipe){
