@@ -893,21 +893,42 @@ document.querySelectorAll("[data-link-key]").forEach(function(linkEl){
         html += '</ol>';
       }
       html += '<p class="recipe-foot">Bonus recipe · Not included in the book</p>';
-    } else {
-      /* ── PAID RECIPE: preview and open excerpt only.
-            There is NO hidden content (ingredients and steps) in this file. ── */
+       } else {
+      /* ── PAID RECIPE: teaser + blurred dummy text + sales offer ── */
       if(recipe.preview){
         html += '<div class="preview-block">' +
-                  '<span class="preview-label">Open fragment</span>' +
+                  '<span class="preview-label">Inside this recipe</span>' +
                   '<p>' + esc(recipe.preview) + '</p>' +
                 '</div>';
       }
-      html += '<div class="locked-panel" role="note">' +
-                '<div class="locked-head">Locked · Full recipe for subscribers</div>' +
-                '<p>The complete ingredient list and the remaining step-by-step method are not published on this site. They are delivered privately through Lava.top after checkout — subscriber content never lives in a public page.</p>' +
-                '<a class="btn-accent" href="' + esc(recipe.paymentUrl || SITE_CONFIG.LAVA_TOP_URL) + '" target="_blank" rel="noopener noreferrer">Get a Subscription</a>' +
-                '<p class="locked-note">After payment you’ll receive access to the full version of this recipe.</p>' +
+
+      html += '<div class="teaser-wrap">' +
+                '<div class="teaser-blur" aria-hidden="true">' +
+                  '<h5>Ingredients (Exact Ratios)</h5>' +
+                  '<ul>' +
+                    '<li>2 tbsp cold-pressed unrefined finishing oil (rich in omega-3)</li>' +
+                    '<li>1 cup organic base broth, simmered below 85°C</li>' +
+                    '<li>1 tsp freshly grated root &amp; activated bio-compound</li>' +
+                    '<li>Sea salt &amp; fat-soluble nutrient enhancer to taste</li>' +
+                  '</ul>' +
+                  '<h5>Method &amp; Chef’s Bio-Hack</h5>' +
+                  '<p>Step 1 — Gentle infusion at controlled temperature to protect delicate polyunsaturated lipids from oxidation...</p>' +
+                '</div>' +
+
+                '<div class="locked-overlay" role="note">' +
+                  '<span class="locked-badge">🔒 Subscriber Protocol</span>' +
+                  '<h4 class="locked-title">Unlock the full recipe &amp; metabolic guide</h4>' +
+                  '<ul class="locked-perks">' +
+                    '<li>Exact gram measurements &amp; safe lipid temperatures</li>' +
+                    '<li>Step-by-step method + Chef’s Bio-Hack synergy</li>' +
+                    '<li>Full macros, net carbs &amp; glycemic load profile</li>' +
+                    '<li>Instant access to all subscriber-only recipes</li>' +
+                  '</ul>' +
+                  '<a class="btn-accent" href="' + esc(recipe.paymentUrl || SITE_CONFIG.LAVA_TOP_URL) + '" target="_blank" rel="noopener noreferrer">Unlock Full Access →</a>' +
+                  '<p class="locked-trust">Instant private delivery via Lava.top after checkout</p>' +
+                '</div>' +
               '</div>';
+
       html += '<p class="recipe-foot">Bonus recipe · Not included in the book</p>';
     }
 
