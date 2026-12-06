@@ -766,8 +766,13 @@ document.querySelectorAll("[data-link-key]").forEach(function(linkEl){
               '</span>' +
             '</div>';
 
-    html += '<h3 id="' + esc(recipe.slug) + '-title">' + esc(recipe.title) + '</h3>';
-    html += '<p class="recipe-desc">' + esc(recipe.description) + '</p>';
+        html += '<h3 id="' + esc(recipe.slug) + '-title">' + esc(recipe.title) + '</h3>';
+    var formattedDesc = esc(recipe.description).replace(
+      /(METABOLIC IMPACT:|MACROS &amp; METABOLIC PROFILE[^:]*:|THE OIL SPOTLIGHT[^:]*:)/g,
+      '<strong style="color:#231407; font-weight:700;">$1</strong>'
+    );
+    html += '<p class="recipe-desc">' + formattedDesc + '</p>';
+
 
     html += '<div class="recipe-meta">' +
               '<span><b>' + esc(recipe.cookingTime) + '</b>cooking time</span>' +
