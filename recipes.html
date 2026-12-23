@@ -1023,17 +1023,20 @@ document.querySelectorAll("[data-link-key]").forEach(function(linkEl){
     var html = "";
 
     html += '<div class="recipe-top">' +
-              '<span class="spec-index">' + (isPaid ? "Subscriber recipe" : "Free recipe") + '</span>' +
+              '<span class="spec-index">' + (isPaid ? "Liquid Gold Edition" : "Free recipe") + '</span>' +
               '<span class="badge ' + (isPaid ? "badge-paid" : "badge-free") + '">' +
-                (isPaid ? "Subscription only" : "Free") +
+                (isPaid ? "Full Guide" : "Free") +
               '</span>' +
             '</div>';
 
         html += '<h3 id="' + esc(recipe.slug) + '-title">' + esc(recipe.title) + '</h3>';
-    var formattedDesc = esc(recipe.description).replace(
-      /(METABOLIC IMPACT:|MACROS &amp; METABOLIC PROFILE[^:]*:|THE OIL SPOTLIGHT[^:]*:)/g,
-      '<strong style="color:#231407; font-weight:700;">$1</strong>'
-    );
+    var formattedDesc = esc(recipe.description)
+      .replace(
+       /(WHY IT WORKS:|Allergens:|NUTRITION[^:]*:|THE OIL SPOTLIGHT[^:]*:)/g,
+        '<strong style="color:#231407; font-weight:700;">$1</strong>'
+      )
+      .replace(/\n\n/g, '<br><br>')
+      .replace(/\n/g, '<br>');
     html += '<p class="recipe-desc">' + formattedDesc + '</p>';
 
 
