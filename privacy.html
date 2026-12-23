@@ -114,31 +114,25 @@
     <h2>Changes to this policy</h2>
     <p>We may update this page from time to time. The "Last updated" date at the top will reflect the most recent revision.</p>
 
-    <div class="contact-box">
+     <div class="contact-box">
       <strong>Questions about this policy or your data?</strong><br>
-      Contact us via the feedback form:
+      <span style="font-size: 0.9rem; color: var(--parchment-dim);">Send us a message via the feedback form below:</span>
+
+      <form action="https://web3forms.com" method="POST" style="margin-top: 16px; display: flex; flex-direction: column; gap: 12px;">
+        <input type="hidden" name="access_key" value="4858f4da-8a61-46ac-90eb-324b618d6bdc">
+        <input type="checkbox" name="botcheck" style="display: none;">
+
+        <input type="text" name="name" placeholder="Your Name" required style="width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--line); background: rgba(0,0,0,0.25); color: var(--parchment); font-family: inherit;">
+        
+        <input type="email" name="email" placeholder="Your Email" required style="width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--line); background: rgba(0,0,0,0.25); color: var(--parchment); font-family: inherit;">
+        
+        <textarea name="message" rows="4" placeholder="Your question or data request..." required style="width: 100%; padding: 10px 12px; border-radius: 6px; border: 1px solid var(--line); background: rgba(0,0,0,0.25); color: var(--parchment); font-family: inherit; resize: vertical;"></textarea>
+
+        <button type="submit" style="align-self: flex-start; padding: 10px 20px; border-radius: 6px; border: none; background: var(--amber-bright); color: var(--ink); font-weight: 600; font-family: inherit; cursor: pointer;">Send Message</button>
+      </form>
     </div>
   </div>
 </main>
-<form action="https://api.web3forms.com/submit" method="POST">
-
-    <!-- Replace with your Access Key -->
-    <input type="hidden" name="access_key" value="4858f4da-8a61-46ac-90eb-324b618d6bdc">
-
-    <!-- Form Inputs. Each input must have a name="" attribute -->
-         <input type="text" name="name" required>
-         <input type="email" name="email" required>
-         <textarea name="message" required></textarea>
-
-    <!-- Honeypot Spam Protection -->
-    <input type="checkbox" name="botcheck" class="hidden" style="display: none;">
-
-    <!-- Custom Confirmation / Success Page -->
-    <!-- <input type="hidden" name="redirect" value="https://oilresetprotocol.com/thanks.html"> -->
-
-    <button type="submit">Submit Form</button>
-
-</form>
 
 <footer>
   THE OIL RESET PROTOCOL™ — Lika Lee · Educational content, not medical advice
